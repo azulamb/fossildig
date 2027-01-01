@@ -20,6 +20,7 @@
 <meta name="twitter:image:alt" content="ほりだせ！化石のタイトルと発掘盤面">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 
@@ -109,4 +110,12 @@
 <dialog id="removeDialog" class="sheet"><h2>撤去しますか？</h2><p><strong id="removeName"></strong>を撤去します。撤去権を<span id="removeCost">1</span>回分消費します。</p><button id="confirmRemove">撤去する</button><button id="cancelRemove" class="secondary">キャンセル</button></dialog>
 <dialog id="resetDialog" class="sheet"><h2>最初から遊びますか？</h2><p>現在のスコアはリセットされます。ハイスコアは残ります。</p><button id="confirmReset">新しい発掘</button><button class="secondary" onclick="document.getElementById('resetDialog').close()">キャンセル</button></dialog>
 <dialog id="gameOver" class="sheet"><h2>発掘終了！</h2><p class="result-message">これ以上化石を掘り出せません。</p><div class="result-summary"><div class="result-main"><span>スコア</span><strong id="finalScore" class="last-score">0</strong></div><div><span>ハイスコア</span><strong id="finalBest">0</strong></div><div><span>大型化石の搬出数</span><strong><span id="finalExported">0</span><small>体</small></strong></div></div><div class="result-actions"><button id="shareResult" class="secondary">SNSで共有</button><button id="saveResult" class="secondary">画像保存</button></div><p id="shareStatus" class="share-status" role="status"></p><button id="retry">もう一度遊ぶ</button><button id="closeGameOver" class="secondary">閉じる</button></dialog>
-<script src="game.js?v=27-ghp1"></script></body></html>
+<script src="game.js?v=27-ghp1"></script>
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'})
+      .catch(error => console.warn('Service Worker registration failed:', error));
+  });
+}
+</script></body></html>
