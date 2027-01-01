@@ -1,12 +1,14 @@
 // Increment this version whenever the offline game files change.
 const CACHE_PREFIX = 'fossildig:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v28';
+const VERSION = 29;
+const CACHE_NAME = CACHE_PREFIX + 'v' + VERSION;
 const ROOT = self.registration.scope;
 const INDEX = new URL('index.html', ROOT).href;
 const PRECACHE_URLS = [
   './',
   'index.html',
   'game.js',
+  'pwa.js',
   'manifest.webmanifest',
   'assets/icon-32.png',
   'assets/icon-180.png',
@@ -20,7 +22,6 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(PRECACHE_URLS.map(url => new Request(url, {cache: 'reload'})));
-    await self.skipWaiting();
   })());
 });
 
@@ -34,23 +35,20 @@ self.addEventListener('activate', event => {
   })());
 });
 
-async function networkFirst(request, cacheKey) {
-  try {
-    const response = await fetch(request);
-    if (response.status < 500) {
-      return response;
-    }
-    const cache = await caches.open(CACHE_NAME);
-    return (await cache.match(cacheKey)) || response;
-  } catch (error) {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(cacheKey);
-    if (cached) {
-      return cached;
-    }
-    throw error;
-  }
+// Keep the installed game shell consistent until an update is accepted.
+async function cachedFirst(request, cacheKey) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(cacheKey);
+  return cached || fetch(request);
 }
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'GET_VERSION') {
+    event.ports[0]?.postMessage({version: VERSION});
+  } else if (event.data?.type === 'APPLY_UPDATE') {
+    event.waitUntil(self.skipWaiting());
+  }
+});
 
 self.addEventListener('fetch', event => {
   const request = event.request;
@@ -66,9 +64,9 @@ self.addEventListener('fetch', event => {
   }
   if (request.mode === 'navigate') {
     if (key === ROOT || key === INDEX) {
-      event.respondWith(networkFirst(request, ROOT));
+      event.respondWith(cachedFirst(request, ROOT));
     }
     return;
   }
-  event.respondWith(networkFirst(request, key));
+  event.respondWith(cachedFirst(request, key));
 });

@@ -140,34 +140,72 @@ function confirmRemoval(){
 function toast(msg,delivery=false){const e=$('toast');e.textContent=msg;e.classList.toggle('delivery-toast',delivery);e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1600);}
 function addScore(p){score+=p;best=Math.max(best,score);try{localStorage.setItem('fossil-best',best);localStorage.setItem('fossil-highest',highest);localStorage.setItem('fossil-collection-v1',JSON.stringify([...collection]));}catch{}}
 function empty(){const m=occupying();let a=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!m.has(k(x,y)))a.push([x,y]);return a;}
+function revealCell(p,x,y){
+ p.exposed.add(k(x,y));
+ if(p.exposed.size===speciesOf(p).cells.length){
+  delete p.exposed;selected=p.id;discover(p);
+  flash={id:p.id,until:performance.now()+500};
+  return speciesOf(p).name+' を発掘！ 移動できます';
+ }
+ selected=null;flash={extra:[[x,y]],until:performance.now()+500};
+ return 'あと '+(speciesOf(p).cells.length-p.exposed.size)+' マスで発掘完了';
+}
+function finishExcavation(message,prior=null){
+ if(prior){
+  const highlighted=fossils.find(p=>p.id===flash?.id);
+  const area=[...(flash?.extra||[]),...(highlighted?exposedCells(highlighted):[])];
+  if(!area.some(([x,y])=>x===prior.cell[0]&&y===prior.cell[1])){
+   flash={...flash,extra:[...(flash?.extra||[]),prior.cell],until:performance.now()+500};
+  }
+  if(prior.selected!==null)selected=prior.selected;
+  message=prior.message+(message?'／追加：'+message:'');
+ }
+ if(message){toast(message);}
+ finish();
+}
+function randomDig(prior=null){
+ const spaces=empty(),hidden=fossils.flatMap(p=>diggableCells(p).map(([x,y])=>({p,x,y})));
+ const total=spaces.length+hidden.length;
+ if(!total){
+  finishExcavation(prior?'':'発掘できる場所がありません',prior);
+  return false;
+ }
+ // Every free or still-buried cell is eligible, independently of where the player tapped.
+ const index=Math.floor(Math.random()*total);
+ if(index<hidden.length){
+  const {p,x,y}=hidden[index];
+  finishExcavation(revealCell(p,x,y),prior);
+  return true;
+ }
+ return spawnRandom(false,prior);
+}
 function digAt(x,y){
  if(ended||x<0||x>=W||y<0||y>=H)return;
  const key=k(x,y),existing=at(x,y);
  if(rocks.has(key)){toast('岩は化石を合体させて崩そう');return;}
  if(existing){
   if(!buried(existing))return;
-  if(isExposed(existing,x,y)){toast('点線の地面をタップして掘り出そう');return;}
-  existing.exposed.add(key);
-  if(existing.exposed.size===speciesOf(existing).cells.length){
-   delete existing.exposed;selected=existing.id;discover(existing);flash={id:existing.id,until:performance.now()+450};toast(speciesOf(existing).name+' を発掘！ 移動できます');
-  }else{selected=null;toast('あと '+(speciesOf(existing).cells.length-existing.exposed.size)+' マスで発掘完了');}
-  finish();return;
+  if(isExposed(existing,x,y)){toast('つるはしマークをタップして掘り出そう');return;}
+  const message=revealCell(existing,x,y);
+  // The selected cell is no longer a random candidate, so the bonus digs elsewhere.
+  randomDig({cell:[x,y],message,selected});
+  return;
  }
- spawnRandom(false);
+ randomDig();
 }
 function rollNext(){
  const roll=Math.random();
  return roll<.20?-1:roll<.25?2:roll<.47?1:0;
 }
-function spawnRandom(automatic){
+function spawnRandom(automatic,prior=null){
  const prefix=automatic?'合体発掘：':'';
  const spaces=empty();
- if(!spaces.length){toast(prefix+'発掘できる空き地がありません');finish();return false;}
+ if(!spaces.length){finishExcavation(prefix+'発掘できる空き地がありません',prior);return false;}
  if(next===-1){
   const location=spaces[Math.floor(Math.random()*spaces.length)],key=k(...location);
   rocks.add(key);flash={rock:key,until:performance.now()+500};
   if(!automatic)selected=null;
-  next=rollNext();toast(prefix+'岩が出現！');finish();return true;
+  next=rollNext();finishExcavation(prefix+'岩が出現！',prior);return true;
  }
  let options=[],m=occupying(),l=next;
  // Pick a legal footprint anywhere on the board. If the candidate is too large, try a smaller fossil.
@@ -176,20 +214,20 @@ function spawnRandom(automatic){
    const candidate={l,r,x:xx,y:yy};if(fits(candidate,m))options.push(candidate);
   }
  }
- if(!options.length){toast(prefix+'発掘できる空き地がありません');finish();return false;}
+ if(!options.length){finishExcavation(prefix+'発掘できる空き地がありません',prior);return false;}
  const tile=options[Math.floor(Math.random()*options.length)],f=newPiece(tile.l,tile.x,tile.y,tile.r,tile.l===0?randomVariant(0):0);
- fossils.push(f);const count=speciesOf(f).cells.length;
+ fossils.push(f);const count=speciesOf(f).cells.length;let message;
  if(count>1){
   const visible=cells(f)[Math.floor(Math.random()*count)];
   f.exposed=new Set([k(...visible)]);if(!automatic)selected=null;
   flash={id:f.id,until:performance.now()+500};
-  toast(prefix+speciesOf(f).name+' の一部を発見！ 残り '+(count-1)+' マス');
+  message=prefix+speciesOf(f).name+' の一部を発見！ 残り '+(count-1)+' マス';
  }else{
   if(!automatic)selected=f.id;
   discover(f);flash={id:f.id,until:performance.now()+400};
-  toast(prefix+speciesOf(f).name+' を発掘！');
+  message=prefix+speciesOf(f).name+' を発掘！';
  }
- next=rollNext();finish();return true;
+ next=rollNext();finishExcavation(message,prior);return true;
 }
 function animateDig(action,mode){
  if(ended||digPending)return;
