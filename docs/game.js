@@ -137,7 +137,20 @@ function confirmRemoval(){
  $('removeDialog').close();
  if(typeof target==='string')removeRock(target);else removeFossil(fossils.find(f=>f.id===target));
 }
-function toast(msg,delivery=false){const e=$('toast');e.textContent=msg;e.classList.toggle('delivery-toast',delivery);e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1600);}
+function removalNotice(){
+ if(ended||!removalCharges||empty().length)return '';
+ const fossilAvailable=fossils.some(f=>!buried(f));
+ const rockAvailable=removalCharges>=ROCK_REMOVAL_COST&&rocks.size>0;
+ if(!fossilAvailable&&!rockAvailable)return '';
+ const targets=fossilAvailable?(rockAvailable?'化石・岩':'化石'):'岩';
+ return '盤面がいっぱいです。'+targets+'を撤去できます。';
+}
+function toast(msg,delivery=false){
+ const notice=delivery?'':removalNotice();
+ const message=[msg,notice].filter(Boolean).join('／');
+ if(!message)return;
+ const e=$('toast');e.textContent=message;e.classList.toggle('delivery-toast',delivery);e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),1600);
+}
 function addScore(p){score+=p;best=Math.max(best,score);try{localStorage.setItem('fossil-best',best);localStorage.setItem('fossil-highest',highest);localStorage.setItem('fossil-collection-v1',JSON.stringify([...collection]));}catch{}}
 function empty(){const m=occupying();let a=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!m.has(k(x,y)))a.push([x,y]);return a;}
 function revealCell(p,x,y){
@@ -415,6 +428,9 @@ board.addEventListener('pointermove',e=>{
 });
 board.addEventListener('pointerup',e=>{
  if(!drag)return;const d=drag;drag=null;$('exit').classList.remove('dragging');
+ const point=loc(e);
+ const tapped=!d.moved&&Math.hypot(point.x-d.sx,point.y-d.sy)<=.22;
+ if(tapped&&point.x>=0&&point.x<W&&point.y>=0&&point.y<H&&removalNotice())toast('');
  if(d.rock){
   const pt=loc(e);
   if(!d.moved&&Math.hypot(pt.x-d.sx,pt.y-d.sy)<=.22&&rocks.has(d.rock)&&removalCharges>=ROCK_REMOVAL_COST)requestRemoval();

@@ -1,6 +1,6 @@
 // Increment this version whenever the offline game files change.
 const CACHE_PREFIX = 'fossildig:' + self.registration.scope + ':';
-const VERSION = 29;
+const VERSION = 30;
 const CACHE_NAME = CACHE_PREFIX + 'v' + VERSION;
 const ROOT = self.registration.scope;
 const INDEX = new URL('index.html', ROOT).href;
