@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#252821"><title>ほりだせ！化石</title>
+<meta name="description" content="化石を掘って、つなげて、地上へ。化石を合体させて大型化石を搬出する発掘パズル。">
+<link rel="canonical" href="https://azulamb.github.io/fossildig/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ほりだせ！化石">
+<meta property="og:url" content="https://azulamb.github.io/fossildig/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ほりだせ！化石">
+<meta property="og:description" content="化石を掘って、つなげて、地上へ。発掘と合体の化石パズル。">
+<meta property="og:image" content="https://azulamb.github.io/fossildig/assets/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ほりだせ！化石のタイトルと、マンモスなどの化石が並んだ発掘盤面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ほりだせ！化石">
+<meta name="twitter:description" content="化石を掘って、つなげて、地上へ。発掘と合体の化石パズル。">
+<meta name="twitter:image" content="https://azulamb.github.io/fossildig/assets/ogp.png">
+<meta name="twitter:image:alt" content="ほりだせ！化石のタイトルと発掘盤面">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+
+<style>
+:root{color-scheme:dark;--bg:#222820;--panel:#303a2d;--line:#52604a;--cream:#f2ead4;--muted:#b9baa5;--accent:#e9b86c;--green:#bacb91}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#414937 0,#222820 50%,#171d18 100%);color:var(--cream);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;min-height:100dvh;overscroll-behavior:none}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;color:var(--cream);background:#354031;touch-action:manipulation}button:disabled{cursor:default;opacity:.38}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:not(:disabled):active{transform:translateY(1px)}.app{max-width:880px;margin:auto;padding:14px 14px 22px}.head{max-width:760px;margin:0 auto 12px;display:flex;align-items:center;gap:12px;justify-content:space-between}.brand{display:flex;align-items:center;gap:9px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #9b9268;border-radius:14px;background:#dabe82;color:#394435;font-size:27px}.brand h1{margin:0;font-size:clamp(20px,5vw,27px);font-weight:900;letter-spacing:.02em;line-height:1.05}.brand small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;color:#b7bd9e;margin-top:4px}.icon-btn{min-width:42px;height:42px;font-weight:750;font-size:19px}.layout{display:flex;justify-content:center;align-items:flex-start;gap:18px}.game{width:min(100%,392px);flex:none}.stats{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:7px;margin-bottom:9px}.stat{padding:8px 10px 7px;background:#30382c;border:1px solid #535b43;border-radius:10px}.stat b{display:block;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}.stat span{font-size:11px;letter-spacing:.06em;color:var(--muted);font-weight:700}.stat:first-child b{color:#ffd58e}.next-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;color:var(--muted);font-size:12px}.timer{display:flex;align-items:center;gap:5px}.pip{width:18px;height:7px;border-radius:4px;background:#59644c}.pip.on{background:var(--accent)}.shaft{position:relative;background:#111711;border:1px solid #869267;border-radius:13px;padding:4px;box-shadow:0 8px 22px #0006}.exit{width:100%;border:1px solid #84925f;min-height:31px;height:31px;background:repeating-linear-gradient(135deg,#647349 0 10px,#5b6842 10px 20px);border-radius:8px 8px 3px 3px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#f4f3d4;letter-spacing:.04em}.exit:before,.exit:after{content:"↑";font-size:17px}.canvas-wrap{position:relative;aspect-ratio:5/7;overflow:hidden;border-radius:3px 3px 8px 8px;background:#826447}#board{display:block;width:100%;height:100%;touch-action:none;outline:none}.toast{position:absolute;left:50%;top:13px;transform:translateX(-50%);max-width:95%;white-space:nowrap;padding:7px 12px;border-radius:22px;background:#192318e8;color:#f7ebcd;font-size:13px;pointer-events:none;opacity:0;transition:opacity .18s}.toast.show{opacity:1}.selected-line{min-height:39px;display:flex;justify-content:space-between;align-items:center;gap:6px;color:#d5cfb7;font-size:12px;padding:6px 2px}.selected-line strong{color:var(--cream);font-size:14px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls button{min-height:48px;padding:7px 4px;font-weight:800;font-size:13px;display:grid;place-items:center;gap:2px;line-height:1.15}.controls b{font-size:20px;font-weight:800}.controls .dig{background:#e5bd7b;color:#32291c;border-color:#edca8b}.controls .deliver:not(:disabled){background:#a8c186;color:#263222;border-color:#c5d698}.hint{margin:9px 0 0;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}.side{width:295px;padding:14px;background:#2b3428;border:1px solid #4a5740;border-radius:14px}.side h2{font-size:15px;margin:0 0 9px;color:#e9d7ac}.side h3{font-size:13px;margin:15px 0 7px;color:#e9d7ac}.side p{font-size:13px;line-height:1.7;margin:3px 0;color:var(--muted)}.catalog{display:grid;gap:6px}.catalog-row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:8px;background:#222b21;border:1px solid #414d36;border-radius:8px;padding:5px 8px}.catalog-row canvas{width:52px;height:43px}.catalog-row strong{font-size:13px}.catalog-row span{font-size:11px;color:#b1b598}.catalog-row .locked{opacity:.48}.sheet{width:min(90vw,390px);border:1px solid #87936a;border-radius:16px;background:#303b2d;color:var(--cream);padding:22px;box-shadow:0 12px 50px #0009}.sheet::backdrop{background:#11190dd4}.sheet h2{margin:0 0 12px;font-size:22px}.sheet p,.sheet li{font-size:14px;line-height:1.8;color:#e2dcc7}.sheet ol{padding-left:22px}.sheet button{width:100%;padding:12px;font-weight:800;background:var(--accent);color:#302b1e;margin-top:9px}.sheet .secondary{background:#354031;color:var(--cream)}#gameOver p{font-size:17px}.mobile-catalog{display:none}.last-score{color:var(--accent);font-weight:bold}
+@media(max-width:730px){.side{display:none}.app{max-width:420px;padding:10px 12px 15px}.head{margin-bottom:9px}.game{width:100%}.mobile-catalog{display:block}.brand-mark{width:35px;height:35px;font-size:22px;border-radius:10px}.brand small{font-size:10px}.icon-btn{height:35px;min-width:35px}.stat b{font-size:20px}.stats{margin-bottom:6px}.next-row{margin-bottom:6px}.controls button{min-height:44px}.exit{height:26px}.hint{margin-top:6px}}
+@media(max-height:760px) and (max-width:730px){.game{width:min(100%,calc((100dvh - 245px)*5/7 + 10px))}.layout{justify-content:center}.app{padding-top:7px}.head{margin-bottom:6px}.stat{padding:5px 8px}.selected-line{min-height:32px}.hint{font-size:11px}.controls button{min-height:39px}.controls b{font-size:17px}}
+.exit.ready{background:repeating-linear-gradient(135deg,#b0ca83 0 10px,#a2bd74 10px 20px);color:#26351f;border-color:#e4efb9}.exit.dragging{background:#efdb8c;color:#26351f;box-shadow:0 0 12px #c4e59d}.timer{color:#f1ddab;font-weight:700}.next-row{gap:4px}
+.board-actions{display:flex;align-items:center;gap:10px;margin-top:6px}.board-actions .selected-line{flex:1;min-width:0;flex-wrap:wrap;line-height:1.4}.rotate-compact{padding:7px 12px;font-weight:800;font-size:13px;min-height:38px;white-space:nowrap}.shaft.digging{animation:dig-shake 220ms ease-out;pointer-events:none}.shaft.digging .canvas-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:#f9d49b;animation:dust-flash 220ms ease-out;opacity:0}
+@keyframes dig-shake{0%,100%{transform:translate(0,0)}14%{transform:translate(-6px,2px) rotate(-.6deg)}29%{transform:translate(5px,-2px) rotate(.6deg)}43%{transform:translate(-4px,1px)}58%{transform:translate(3px,-1px)}74%{transform:translate(-2px,1px)}86%{transform:translate(1px,0)}}@keyframes dust-flash{0%{opacity:0}25%{opacity:.16}100%{opacity:0}}@media(prefers-reduced-motion:reduce){.shaft.digging{animation:none}}
+.timer.pressure{color:#ffcf91}.timer.full{color:#ffab91;font-weight:850}
+.rotate-pair{display:flex;gap:5px;flex:none}.rotate-pair .rotate-compact{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:60px;padding:3px 6px;font-size:12px}.rotate-pair canvas{display:block;width:42px;height:26px}.board-actions .selected-line{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px}.hint.preview-ok{color:#d5e8aa;font-weight:750}.hint.preview-blocked{color:#ffb59f;font-weight:750}.hint{min-height:2.7em}@media(max-width:360px){.rotate-pair .rotate-compact{min-width:52px;padding:2px 3px;font-size:11px}}
+.catalog-header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}.catalog-header h2{margin:0}.catalog-progress{font-size:12px;font-weight:800;color:#e6cb94;white-space:nowrap}.catalog{display:flex;flex-direction:column;gap:9px}.side .catalog{max-height:min(65dvh,580px);overflow:auto;padding-right:5px;scrollbar-width:thin;scrollbar-color:#5c694e #273025}.catalog-level-heading{font-size:11px;color:#b8bfa2;font-weight:700;margin-bottom:4px}.catalog-level-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.species-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#222b21;border:1px solid #45513a;border-radius:8px;padding:5px 3px 7px;text-align:center}.species-card.found{border-color:#78875b;background:#303b2a}.species-card.locked{background:#242c23;border-color:#3e4937}.species-card canvas{display:block;width:100%;height:auto;max-height:66px;object-fit:contain}.species-name{font-size:12px;font-weight:800;line-height:1.3;overflow-wrap:anywhere;min-height:16px}.species-status{font-size:10px;color:#b7bfa4}.species-card.locked .species-name,.species-card.locked .species-status{color:#87927b}#catalogDialog{max-height:87dvh;overflow:auto}#catalogDialog .catalog{gap:12px}#catalogDialog .species-card canvas{max-height:86px}#catalogDialog .species-name{font-size:14px}
+
+.exit.exporting,.exit.export-success{opacity:1;color:#2c3720;border-color:#f9e2a0;background:repeating-linear-gradient(135deg,#edcf83 0 10px,#c9d798 10px 20px);box-shadow:0 0 14px #e9ce8199}
+.exit.exporting{animation:export-glow .55s ease-in-out infinite alternate}.exit.export-success{animation:export-glow .65s ease-out}
+.toast.delivery-toast{top:12px;white-space:normal;width:max-content;max-width:92%;text-align:center;font-weight:850;font-size:clamp(13px,3.6vw,17px);padding:10px 16px;border:1px solid #f4d889;background:#3e4c2c;color:#ffedb9;box-shadow:0 4px 22px #22190c88;z-index:1}
+.score-pop{animation:export-score .55s ease-out;transform-origin:left center}
+@keyframes export-glow{from{box-shadow:0 0 3px #ecd69566}to{box-shadow:0 0 21px #f5d78c}}
+@keyframes export-score{0%,100%{transform:scale(1)}30%{transform:scale(1.13);color:#fff3bf}}
+@media(prefers-reduced-motion:reduce){.exit.exporting,.exit.export-success,.score-pop{animation:none}}
+
+.exit.game-over,.exit.game-over:disabled{opacity:1;background:#684239;color:#ffe0bd;border-color:#a97259;box-shadow:none;animation:none}
+.exit.game-over:before,.exit.game-over:after{content:none}
+#gameOver .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#gameOver .result-actions button{font-size:14px;padding:10px 4px}
+#gameOver .share-status{font-size:12px;line-height:1.5;margin:8px 0 0;color:var(--muted)}
+#gameOver .share-status:empty{display:none}
+#help{max-height:90dvh;overflow:auto;padding:20px}
+.help-rules{margin:0;display:grid;gap:0}
+.help-rules>div{padding:9px 0;border-top:1px solid #4f5c42;display:grid;gap:3px}
+.help-rules>div:first-child{border-top:0;padding-top:0}
+.help-rules dt{font-size:14px;font-weight:850;color:#f0ce8f}
+.help-rules dd{margin:0;font-size:14px;line-height:1.55;color:#e2dcc7}
+@media(max-height:650px){#help{padding:16px}.help-rules>div{padding:6px 0}.help-rules dd{line-height:1.45}}
+
+/* Result action stays outside the board; the catalog alone scrolls. */
+.result-button{display:block;flex:1;min-width:0;width:auto;margin:0;min-height:44px;padding:10px 12px;font-weight:800;font-size:14px;background:#e5bd7b;color:#32291c;border-color:#edca8b}
+.result-button[hidden],#hint[hidden],#selection[hidden]{display:none}
+#catalogDialog[open]{display:flex;flex-direction:column;max-height:87dvh;overflow:hidden;padding:18px}
+#catalogDialog .catalog-header{flex:none}
+#catalogDialog .catalog{flex:1 1 auto;min-height:0;overflow:auto;padding:0 4px 4px 0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5c694e #273025}
+#catalogDialog .catalog-footer{flex:none;border-top:1px solid #52604a;margin-top:9px;padding-top:7px}
+#catalogDialog .catalog-footer button{margin-top:0;min-height:44px}
+.rotate-pair .rotate-compact{border-color:#68765a;border-radius:8px;box-shadow:none}
+#gameOver .result-message{font-size:14px;margin:0 0 16px;color:var(--muted)}
+.result-summary{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+.result-summary>div{border:1px solid #536043;border-radius:9px;background:#273225;padding:10px 12px;min-width:0}
+.result-summary .result-main{grid-column:1/-1;background:#293426;border-color:#78815b;text-align:center;padding:14px}
+.result-summary>div>span{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.result-summary strong{display:block;font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result-summary .result-main strong{font-size:36px;color:var(--accent)}
+.result-summary small{font-size:13px;color:var(--muted);margin-left:3px}
+.brand-mark{display:block;object-fit:cover;background:transparent;border:0}
+.next-row{min-height:30px}
+.remove-button{display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:30px;padding:5px 8px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap}
+.remove-button small{font-size:11px;color:#c1c5ac;font-weight:600}
+.remove-button:disabled{opacity:1;color:#a7ae94;background:#2d362a;border-color:#46533e}
+.remove-button.charged:not(:disabled){background:#a9c186;color:#253320;border-color:#d0e0a6}
+.remove-button.charged:not(:disabled) small{color:#435239}
+.selected-line.preview-ok{color:#d5e8aa;font-weight:750}
+.selected-line.preview-blocked{color:#ffb59f;font-weight:750}
+</style></head>
+<body><main class="app">
+<header class="head"><div class="brand"><img class="brand-mark" src="assets/icon-192.png" alt="" aria-hidden="true"><div><h1>ほりだせ！化石</h1><small>FOSSIL DIG</small></div></div><div style="display:flex;gap:6px"><button class="icon-btn mobile-catalog" id="showCatalog" aria-label="化石図鑑">▤</button><button class="icon-btn" id="helpButton" aria-label="遊び方">?</button><button class="icon-btn" id="resetButton" aria-label="最初から">↻</button></div></header>
+<div class="layout"><section class="game" aria-label="ゲーム"><div class="stats"><div class="stat"><span>スコア</span><b id="score">0</b></div><div class="stat"><span>ハイスコア</span><b id="best">0</b></div><div class="stat"><span>搬出数</span><b id="exported">0</b></div></div>
+<div class="next-row"><div class="timer" id="timer" role="status"></div><button id="removeButton" class="remove-button" disabled><span id="removeCount">撤去 0回</span><small id="rockProgress">岩 0/20</small></button></div>
+<div class="shaft" id="shaft"><button class="exit" id="exit" aria-label="地上への搬出口">地上への搬出口（大型化石 Lv.7）</button><div class="canvas-wrap"><canvas id="board" width="500" height="700" tabindex="0" aria-label="化石を選択して移動する5列7行の発掘盤面"></canvas><div id="toast" class="toast" role="status"></div></div></div>
+<div class="board-actions"><div id="selection" class="selected-line"></div><button id="showResult" class="result-button" hidden>結果を表示</button><div class="rotate-pair" role="group" aria-label="化石を90度回転"><button id="rotateLeft" class="rotate-compact" aria-label="左に90度回転"><canvas id="rotateLeftPreview" width="42" height="32" aria-hidden="true"></canvas><span>↶ 左90°</span></button><button id="rotateRight" class="rotate-compact" aria-label="右に90度回転"><canvas id="rotateRightPreview" width="42" height="32" aria-hidden="true"></canvas><span>↷ 右90°</span></button></div></div>
+</section>
+<aside class="side"><div class="catalog-header"><h2>化石図鑑</h2><span id="catalogProgress" class="catalog-progress"></span></div><div class="catalog" id="catalog"></div><h3>発掘のコツ</h3><p>合体すると周囲の岩が崩れ、隣の未発掘マスも掘れます。Lv.7の化石を地上へ搬出しましょう。</p></aside></div>
+</main>
+<dialog id="help" class="sheet">
+<h2>遊び方</h2>
+<dl class="help-rules">
+<div><dt>発掘</dt><dd>地面をタップすると、ランダムな場所に化石や岩が出現します。</dd></div>
+<div><dt>つるはし</dt><dd>つるはしマークをタップして残りを掘り出してください。発掘が終わるまで移動できません。</dd></div>
+<div><dt>移動・回転</dt><dd>ドラッグで移動できます。化石を選び、左右の回転ボタンで向きを変えます。空きが必要です。</dd></div>
+<div><dt>合体</dt><dd>同じレベルの化石を重ねると進化します。種類・形・向きが違っても合体できます。<br>周囲の岩が崩れ、隣の未発掘マスも掘れます。追加発掘も発生します。</dd></div>
+<div><dt>搬出</dt><dd>Lv.7は搬出専用です。出口まで道を空け、搬出口をタップするか上へドラッグしてください。</dd></div>
+<div><dt>撤去</dt><dd>岩を20個壊すたびに撤去権を1回分獲得します。化石の撤去には1回分、岩には2回分必要です。化石は選んで撤去ボタンを押し、岩は直接タップしてください。</dd></div>
+<div><dt>ゲームオーバー</dt><dd>盤面が埋まり、発掘・合体・搬出・撤去ができなくなると終了です。</dd></div>
+</dl>
+<button onclick="document.getElementById('help').close()">遊ぶ</button>
+</dialog>
+<dialog id="catalogDialog" class="sheet"><div class="catalog-header"><h2>化石図鑑</h2><span id="catalogMobileProgress" class="catalog-progress"></span></div><div class="catalog" id="catalogMobile"></div><div class="catalog-footer"><button onclick="document.getElementById('catalogDialog').close()">閉じる</button></div></dialog>
+<dialog id="removeDialog" class="sheet"><h2>撤去しますか？</h2><p><strong id="removeName"></strong>を撤去します。撤去権を<span id="removeCost">1</span>回分消費します。</p><button id="confirmRemove">撤去する</button><button id="cancelRemove" class="secondary">キャンセル</button></dialog>
+<dialog id="resetDialog" class="sheet"><h2>最初から遊びますか？</h2><p>現在のスコアはリセットされます。ハイスコアは残ります。</p><button id="confirmReset">新しい発掘</button><button class="secondary" onclick="document.getElementById('resetDialog').close()">キャンセル</button></dialog>
+<dialog id="gameOver" class="sheet"><h2>発掘終了！</h2><p class="result-message">これ以上化石を掘り出せません。</p><div class="result-summary"><div class="result-main"><span>スコア</span><strong id="finalScore" class="last-score">0</strong></div><div><span>ハイスコア</span><strong id="finalBest">0</strong></div><div><span>大型化石の搬出数</span><strong><span id="finalExported">0</span><small>体</small></strong></div></div><div class="result-actions"><button id="shareResult" class="secondary">SNSで共有</button><button id="saveResult" class="secondary">画像保存</button></div><p id="shareStatus" class="share-status" role="status"></p><button id="retry">もう一度遊ぶ</button><button id="closeGameOver" class="secondary">閉じる</button></dialog>
+<script src="game.js?v=27-ghp1"></script></body></html>
